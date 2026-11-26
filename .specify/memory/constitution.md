@@ -1,50 +1,82 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: unversioned scaffold -> 1.0.0
+Modified principles: None; the previous document was an unfilled scaffold.
+Added sections: Eight core principles, Engineering Constraints, Development Workflow, Governance.
+Removed sections: None.
+Follow-up TODOs: Confirm the original ratification date and replace TODO(RATIFICATION_DATE).
+Remove this report before committing the amended constitution.
+-->
+
+# Flappy Ghost Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Test-Driven Development
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every behavioral change MUST demonstrate the Red-Green-Refactor cycle: first write a test and
+observe it fail for the intended reason, then implement only the minimum code needed to pass it,
+and finally refactor while keeping tests passing. Tests MUST NOT be modified or weakened merely
+to make them pass.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Separation of Game Logic
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Game rules and state transitions MUST be separate from rendering and browser interaction. Rendering
+and browser adapters MUST call into game logic rather than embedding game rules.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Maintainable JavaScript
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+JavaScript MUST be modular and readable, with cohesive responsibilities and descriptive names.
+Changes MUST preserve clear interfaces between modules and avoid unnecessary complexity.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Independently Testable Game Logic
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Game logic MUST be executable and testable without a browser, DOM, rendering engine, or user input.
+External inputs and browser-dependent effects MUST be supplied through explicit interfaces.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Built-In Node.js Testing
+
+Automated tests MUST use Node.js built-in testing capabilities, including the built-in test runner
+and assertions, rather than a third-party test framework.
+
+### VI. Minimal Dependencies
+
+Third-party dependencies MUST NOT be added when existing project code or platform capabilities
+adequately satisfy the need. Any proposed dependency MUST have its necessity documented in review.
+
+### VII. Requirement Traceability
+
+Every feature MUST be traceable to an approved requirement and at least one acceptance criterion.
+Its implementation and tests MUST identify the requirement and criterion they satisfy.
+
+### VIII. Approved MVP Scope
+
+Functionality outside the approved MVP specification MUST NOT be implemented. Proposed additions
+MUST first be approved and incorporated into the specification and acceptance criteria.
+
+## Engineering Constraints
+
+- Game logic MUST remain independent of browser and rendering APIs.
+- Tests MUST run using Node.js built-in testing capabilities.
+- Third-party dependencies require documented justification.
+
+## Development Workflow
+
+- Before implementation, identify the approved requirement and acceptance criterion for each feature.
+- Record evidence of the failing test, passing test, and refactoring stages for each behavioral change.
+- Run the relevant tests after refactoring and before requesting review.
+- Reviews MUST check traceability, MVP scope, dependency justification, and constitution compliance.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs project engineering practices. Amendments MUST be documented with their
+rationale and approved by the project maintainers before adoption; affected work MUST include a
+migration plan when needed. Reviewers MUST verify compliance for every change and resolve any
+conflicts before approval.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+The constitution uses semantic versioning: MAJOR for backward-incompatible principle removals or
+redefinitions, MINOR for new principles or materially expanded guidance, and PATCH for
+clarifications or non-semantic corrections. Each amendment MUST update the version and amendment
+date while preserving the original ratification date.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): confirm original adoption date | **Last Amended**: 2026-11-26
