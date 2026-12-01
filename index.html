@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flappy Ghost</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game">
+    <header class="hud">
+      <h1>Flappy Ghost</h1>
+      <p id="score" class="score" aria-live="polite">Score: 0</p>
+    </header>
+    <canvas id="game-canvas" width="640" height="480" aria-label="Flappy Ghost play area"></canvas>
+    <p id="status" class="status" aria-live="polite">Press Space or click the game area to start.</p>
+  </main>
+  <script type="module" src="src/main.mjs"></script>
+</body>
+</html>
